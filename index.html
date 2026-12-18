@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1BIKES — Bicis de Competición</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,300;0,500;0,700;0,900;1,700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toast">✓ Añadido al carrito</div>
+
+<!-- ─── CART OVERLAY ─── -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+
+<!-- ─── CART DRAWER ─── -->
+<div class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+        <h3>Carrito</h3>
+        <button class="close-btn" onclick="closeCart()">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+        <!-- JS generated -->
+    </div>
+    <div class="cart-footer">
+        <div class="cart-total">
+            <span>Total</span>
+            <span class="cart-total-price" id="cartTotal">€0</span>
+        </div>
+        <button class="checkout-btn">Finalizar Compra →</button>
+    </div>
+</div>
+
+<!-- ─── NAV ─── -->
+<nav>
+    <a href="#" class="logo">F1<span>BIKES</span></a>
+    <ul>
+        <li><a href="#productos">Bicis</a></li>
+        <li><a href="#categorias">Categorías</a></li>
+        <li><a href="#marcas">Marcas</a></li>
+        <li><a href="#testimonios">Reseñas</a></li>
+    </ul>
+    <div class="nav-right">
+        <button class="cart-btn" onclick="openCart()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+            CARRITO
+            <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+    </div>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section class="hero" id="hero">
+    <div class="hero-left">
+        <p class="hero-eyebrow">Temporada 2026 — Colección Profesional</p>
+        <h1>BORN<br>TO <em>RACE</em><br>HARD.</h1>
+        <p class="hero-sub">Equipamiento de alto rendimiento para ciclistas que no conocen los límites. Cada gramo cuenta. Cada watt importa.</p>
+        <div class="hero-cta">
+            <a href="#productos" class="btn-primary">Ver colección</a>
+            <a href="#featured" class="btn-ghost">Bici destacada</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat-item">
+                <div class="stat-number">847</div>
+                <div class="stat-label">Atletas</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">23</div>
+                <div class="stat-label">Victorias</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4.9★</div>
+                <div class="stat-label">Valoración</div>
+            </div>
+        </div>
+    </div>
+    <div class="hero-right">
+        <div class="hero-bg-text">GO</div>
+        <div class="hero-bike">
+            <div class="bike-svg-container">
+                <svg class="bike-illustration" viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Rear Wheel -->
+                    <circle cx="220" cy="320" r="110" fill="none" stroke="#3d3d3d" stroke-width="3"/>
+                    <circle cx="220" cy="320" r="95" fill="none" stroke="#2a2a2a" stroke-width="14"/>
+                    <circle cx="220" cy="320" r="12" fill="#e63025"/>
+                    <!-- Spokes rear -->
+                    <g stroke="#2a2a2a" stroke-width="1.5" opacity="0.6">
+                        <line x1="220" y1="225" x2="220" y2="308"/><line x1="220" y1="332" x2="220" y2="415"/>
+                        <line x1="125" y1="320" x2="208" y2="320"/><line x1="232" y1="320" x2="315" y2="320"/>
+                        <line x1="153" y1="253" x2="211" y2="311"/><line x1="229" y1="329" x2="287" y2="387"/>
+                        <line x1="287" y1="253" x2="229" y2="311"/><line x1="211" y1="329" x2="153" y2="387"/>
+                    </g>
+                    <!-- Front Wheel -->
+                    <circle cx="580" cy="320" r="110" fill="none" stroke="#3d3d3d" stroke-width="3"/>
+                    <circle cx="580" cy="320" r="95" fill="none" stroke="#2a2a2a" stroke-width="14"/>
+                    <circle cx="580" cy="320" r="12" fill="#e63025"/>
+                    <!-- Spokes front -->
+                    <g stroke="#2a2a2a" stroke-width="1.5" opacity="0.6">
+                        <line x1="580" y1="225" x2="580" y2="308"/><line x1="580" y1="332" x2="580" y2="415"/>
+                        <line x1="485" y1="320" x2="568" y2="320"/><line x1="592" y1="320" x2="675" y2="320"/>
+                        <line x1="513" y1="253" x2="571" y2="311"/><line x1="589" y1="329" x2="647" y2="387"/>
+                        <line x1="647" y1="253" x2="589" y2="311"/><line x1="571" y1="329" x2="513" y2="387"/>
+                    </g>
+                    <!-- Frame -->
+                    <line x1="370" y1="150" x2="220" y2="320" stroke="#e63025" stroke-width="12" stroke-linecap="round"/>
+                    <line x1="370" y1="150" x2="480" y2="165" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="370" y1="150" x2="360" y2="320" stroke="#f0ede8" stroke-width="10" stroke-linecap="round"/>
+                    <line x1="220" y1="320" x2="360" y2="320" stroke="#f0ede8" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="370" y1="150" x2="220" y2="320" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+                    <line x1="480" y1="165" x2="580" y2="320" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="484" y1="170" x2="575" y2="315" stroke="#e63025" stroke-width="4" stroke-linecap="round" opacity="0.5"/>
+                    <line x1="360" y1="140" x2="360" y2="320" stroke="#8a8a8a" stroke-width="6" stroke-linecap="round" opacity="0.7"/>
+                    <!-- Saddle -->
+                    <rect x="310" y="130" width="100" height="14" rx="7" fill="#2a2a2a"/>
+                    <rect x="320" y="128" width="80" height="10" rx="5" fill="#f0ede8"/>
+                    <!-- Handlebar -->
+                    <line x1="480" y1="165" x2="500" y2="140" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M490 135 Q510 128 520 135 Q540 145 535 165 Q530 175 520 172" fill="none" stroke="#f0ede8" stroke-width="7" stroke-linecap="round"/>
+                    <rect x="510" y="134" width="6" height="18" rx="3" fill="#e63025"/>
+                    <!-- Chainring -->
+                    <circle cx="360" cy="320" r="32" fill="none" stroke="#e63025" stroke-width="4"/>
+                    <circle cx="360" cy="320" r="20" fill="none" stroke="#2a2a2a" stroke-width="3"/>
+                    <circle cx="360" cy="320" r="8" fill="#e63025"/>
+                    <!-- Chain -->
+                    <path d="M360 352 Q400 370 440 360 Q500 340 540 330 Q560 325 568 320" fill="none" stroke="#3d3d3d" stroke-width="4" stroke-dasharray="6 3"/>
+                    <!-- Pedals -->
+                    <line x1="340" y1="320" x2="320" y2="350" stroke="#8a8a8a" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="305" y="348" width="32" height="8" rx="3" fill="#2a2a2a"/>
+                    <line x1="380" y1="320" x2="400" y2="290" stroke="#8a8a8a" stroke-width="5" stroke-linecap="round"/>
+                    <rect x="386" y="280" width="32" height="8" rx="3" fill="#2a2a2a"/>
+                    <!-- Water bottle -->
+                    <rect x="350" y="210" width="20" height="40" rx="4" fill="#2a2a2a"/>
+                    <rect x="352" y="207" width="16" height="6" rx="3" fill="#3d3d3d"/>
+                    <!-- Brand text on frame -->
+                    <text x="320" y="245" fill="#e63025" font-family="'Barlow Condensed', sans-serif" font-weight="900" font-size="14" letter-spacing="3" transform="rotate(-60, 320, 245)" opacity="0.7">F1BIKES</text>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── MARQUEE ─── -->
+<div class="marquee-section">
+    <div class="marquee-track" id="marqueeTrack">
+        <div class="marquee-item">Envío gratis +€1500</div>
+        <div class="marquee-item">Garantía 2 años</div>
+        <div class="marquee-item">Ajuste profesional</div>
+        <div class="marquee-item">Pago a 12 meses</div>
+        <div class="marquee-item">Devolución 30 días</div>
+        <div class="marquee-item">Atención 24/7</div>
+        <div class="marquee-item">Envío gratis +€1500</div>
+        <div class="marquee-item">Garantía 2 años</div>
+        <div class="marquee-item">Ajuste profesional</div>
+        <div class="marquee-item">Pago a 12 meses</div>
+        <div class="marquee-item">Devolución 30 días</div>
+        <div class="marquee-item">Atención 24/7</div>
+    </div>
+</div>
+
+<!-- ─── PRODUCTS ─── -->
+<section id="productos">
+    <div class="section-header">
+        <div>
+            <p class="section-label">Catálogo 2026</p>
+            <h2 class="section-title">NUESTRAS<br>BICIS</h2>
+        </div>
+        <div style="display:flex; gap:4px">
+            <button class="filter-btn active" onclick="filterProducts('all',this)">Todas</button>
+            <button class="filter-btn" onclick="filterProducts('road',this)">Carretera</button>
+            <button class="filter-btn" onclick="filterProducts('tt',this)">CRI</button>
+            <button class="filter-btn" onclick="filterProducts('track',this)">Pista</button>
+        </div>
+    </div>
+
+    <div class="filter-bar" style="margin-bottom: 32px; justify-content: flex-end">
+        <button class="filter-btn active" onclick="sortProducts('popular', this)">Popular</button>
+        <button class="filter-btn" onclick="sortProducts('price-asc', this)">Precio ↑</button>
+        <button class="filter-btn" onclick="sortProducts('price-desc', this)">Precio ↓</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid">
+        <!-- JS generated -->
+    </div>
+</section>
+
+<!-- ─── FEATURED ─── -->
+<section id="featured">
+    <div class="featured-visual">
+        <svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg">
+            <!-- TT Bike -->
+            <circle cx="200" cy="340" r="120" fill="none" stroke="#3d3d3d" stroke-width="3"/>
+            <circle cx="200" cy="340" r="105" fill="none" stroke="#2a2a2a" stroke-width="16"/>
+            <circle cx="200" cy="340" r="12" fill="#e63025"/>
+            <g stroke="#2a2a2a" stroke-width="1.5" opacity="0.5">
+                <line x1="200" y1="220" x2="200" y2="328"/><line x1="200" y1="352" x2="200" y2="460"/>
+                <line x1="80" y1="340" x2="188" y2="340"/><line x1="212" y1="340" x2="320" y2="340"/>
+                <line x1="115" y1="255" x2="191" y2="331"/><line x1="209" y1="349" x2="285" y2="425"/>
+                <line x1="285" y1="255" x2="209" y2="331"/><line x1="191" y1="349" x2="115" y2="425"/>
+            </g>
+            <circle cx="600" cy="340" r="120" fill="none" stroke="#3d3d3d" stroke-width="3"/>
+            <circle cx="600" cy="340" r="105" fill="none" stroke="#2a2a2a" stroke-width="16"/>
+            <circle cx="600" cy="340" r="12" fill="#e63025"/>
+            <g stroke="#2a2a2a" stroke-width="1.5" opacity="0.5">
+                <line x1="600" y1="220" x2="600" y2="328"/><line x1="600" y1="352" x2="600" y2="460"/>
+                <line x1="480" y1="340" x2="588" y2="340"/><line x1="612" y1="340" x2="720" y2="340"/>
+                <line x1="515" y1="255" x2="591" y2="331"/><line x1="609" y1="349" x2="685" y2="425"/>
+                <line x1="685" y1="255" x2="609" y2="331"/><line x1="591" y1="349" x2="515" y2="425"/>
+            </g>
+            <!-- TT aero frame -->
+            <path d="M370 160 L200 340 L380 340 Z" fill="#e63025" opacity="0.15" stroke="#e63025" stroke-width="10" stroke-linejoin="round"/>
+            <line x1="380" y1="120" x2="600" y2="340" stroke="#f0ede8" stroke-width="10" stroke-linecap="round"/>
+            <line x1="370" y1="160" x2="380" y2="340" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="200" y1="340" x2="380" y2="340" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+            <!-- Aero handlebar -->
+            <line x1="380" y1="120" x2="420" y2="95" stroke="#f0ede8" stroke-width="10" stroke-linecap="round"/>
+            <line x1="400" y1="95" x2="460" y2="95" stroke="#f0ede8" stroke-width="8" stroke-linecap="round"/>
+            <line x1="430" y1="95" x2="430" y2="118" stroke="#e63025" stroke-width="6" stroke-linecap="round"/>
+            <!-- Saddle -->
+            <line x1="370" y1="110" x2="370" y2="160" stroke="#8a8a8a" stroke-width="6"/>
+            <rect x="332" y="102" width="76" height="12" rx="6" fill="#f0ede8"/>
+            <!-- Chainring -->
+            <circle cx="380" cy="340" r="35" fill="none" stroke="#e63025" stroke-width="5"/>
+            <circle cx="380" cy="340" r="8" fill="#e63025"/>
+            <!-- Disk wheel hint on rear -->
+            <circle cx="200" cy="340" r="105" fill="rgba(230,48,37,0.04)"/>
+        </svg>
+    </div>
+    <div class="featured-content">
+        <p class="featured-tag">Producto del año 2026</p>
+        <h2 class="featured-title">AERO<br>MASTER<br>PRO TT</h2>
+        <p class="featured-desc">La bicicleta de contrarreloj más aerodinámica jamás construida. Marco de carbono T900 con perfil NACA optimizado en túnel de viento. Para quienes compiten contra el reloj.</p>
+        <div class="specs-grid">
+            <div class="spec-item"><div class="spec-key">Marco</div><div class="spec-val">Carbono T900</div></div>
+            <div class="spec-item"><div class="spec-key">Peso</div><div class="spec-val">6.8 kg</div></div>
+            <div class="spec-item"><div class="spec-key">Grupo</div><div class="spec-val">Shimano Dura-Ace Di2</div></div>
+            <div class="spec-item"><div class="spec-key">Ruedas</div><div class="spec-val">Discos Carbono</div></div>
+        </div>
+        <div class="featured-price">
+            <span class="big">€9.499</span>
+            <span class="small">€11.200</span>
+        </div>
+        <button class="btn-primary" onclick="addToCart({name:'Aero Master Pro TT', price:9499, category:'CRI'})">Añadir al carrito</button>
+    </div>
+</section>
+
+<!-- ─── BRANDS ─── -->
+<section id="marcas">
+    <p class="brands-label">Marcas oficiales que distribuimos</p>
+    <div class="brands-row">
+        <div class="brand-name">PINARELLO</div>
+        <div class="brand-name">COLNAGO</div>
+        <div class="brand-name">SPECIALIZED</div>
+        <div class="brand-name">CANYON</div>
+        <div class="brand-name">CERVÉLO</div>
+        <div class="brand-name">FACTOR</div>
+    </div>
+</section>
+
+<!-- ─── CATEGORIES ─── -->
+<section id="categorias">
+    <div class="section-header">
+        <div>
+            <p class="section-label">Tipos de competición</p>
+            <h2 class="section-title">ENCUENTRA<br>TU ARMA</h2>
+        </div>
+    </div>
+    <div class="categories-grid">
+        <div class="cat-card large">
+            <div class="cat-bg">
+                <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="120" cy="220" r="80" fill="none" stroke="#f0ede8" stroke-width="2"/>
+                    <circle cx="280" cy="220" r="80" fill="none" stroke="#f0ede8" stroke-width="2"/>
+                    <line x1="200" y1="100" x2="120" y2="220" stroke="#e63025" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="210" y1="100" x2="280" y2="220" stroke="#f0ede8" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="200" y1="100" x2="210" y2="100" stroke="#f0ede8" stroke-width="6"/>
+                    <line x1="120" y1="220" x2="200" y2="220" stroke="#f0ede8" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="205" cy="220" r="20" fill="none" stroke="#e63025" stroke-width="4"/>
+                    <rect x="175" y="75" width="60" height="8" rx="4" fill="#f0ede8"/>
+                    <line x1="190" y1="60" x2="190" y2="75" stroke="#f0ede8" stroke-width="5"/>
+                </svg>
+            </div>
+            <div class="cat-info">
+                <p class="cat-label">Gran Fondo & Granfondos</p>
+                <h3 class="cat-name">BICI DE CARRETERA</h3>
+                <p class="cat-count">48 modelos disponibles</p>
+            </div>
+        </div>
+        <div class="cat-card">
+            <div class="cat-bg">
+                <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="180" r="65" fill="none" stroke="#f0ede8" stroke-width="2"/>
+                    <circle cx="200" cy="180" r="65" fill="none" stroke="#f0ede8" stroke-width="2"/>
+                    <path d="M150 80 L100 180 L150 180 Z" fill="#e63025" opacity="0.2" stroke="#e63025" stroke-width="6" stroke-linejoin="round"/>
+                    <line x1="150" y1="80" x2="200" y2="180" stroke="#f0ede8" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="150" y1="50" x2="180" y2="55" stroke="#f0ede8" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="165" y1="52" x2="165" y2="72" stroke="#e63025" stroke-width="5"/>
+                </svg>
+            </div>
+            <div class="cat-info">
+                <p class="cat-label">Máxima aerodinámica</p>
+                <h3 class="cat-name">CRONO / TT</h3>
+                <p class="cat-count">12 modelos disponibles</p>
+            </div>
+        </div>
+        <div class="cat-card">
+            <div class="cat-bg">
+                <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="180" r="65" fill="none" stroke="#f0ede8" stroke-width="3"/>
+                    <circle cx="200" cy="180" r="65" fill="none" stroke="#f0ede8" stroke-width="3"/>
+                    <line x1="150" y1="90" x2="100" y2="180" stroke="#e63025" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="150" y1="90" x2="200" y2="180" stroke="#f0ede8" stroke-width="7" stroke-linecap="round"/>
+                    <line x1="100" y1="180" x2="150" y2="180" stroke="#f0ede8" stroke-width="6" stroke-linecap="round"/>
+                    <rect x="130" y="72" width="40" height="9" rx="4" fill="#f0ede8"/>
+                </svg>
+            </div>
+            <div class="cat-info">
+                <p class="cat-label">Velódromo</p>
+                <h3 class="cat-name">PISTA</h3>
+                <p class="cat-count">8 modelos disponibles</p>
+            </div>
+        </div>
+        <div class="cat-card">
+            <div class="cat-bg">
+                <svg viewBox="0 0 300 250" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="185" r="60" fill="none" stroke="#f0ede8" stroke-width="2"/>
+                    <circle cx="200" cy="185" r="60" fill="none" stroke="#f0ede8" stroke-width="2"/>
+                    <line x1="150" y1="95" x2="100" y2="185" stroke="#e63025" stroke-width="8" stroke-linecap="round"/>
+                    <line x1="152" y1="95" x2="200" y2="185" stroke="#f0ede8" stroke-width="6" stroke-linecap="round"/>
+                    <line x1="100" y1="185" x2="152" y2="185" stroke="#f0ede8" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="154" y1="95" x2="180" y2="80" stroke="#f0ede8" stroke-width="7" stroke-linecap="round"/>
+                    <path d="M175 72 Q200 65 205 80 Q200 90 188 88" fill="none" stroke="#f0ede8" stroke-width="6" stroke-linecap="round"/>
+                    <circle cx="100" cy="185" r="55" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-dasharray="8 4"/>
+                    <circle cx="200" cy="185" r="55" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-dasharray="8 4"/>
+                </svg>
+            </div>
+            <div class="cat-info">
+                <p class="cat-label">Todo terreno</p>
+                <h3 class="cat-name">GRAVEL</h3>
+                <p class="cat-count">22 modelos disponibles</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── TESTIMONIALS ─── -->
+<section id="testimonios">
+    <div class="section-header">
+        <div>
+            <p class="section-label">Clientes & Atletas</p>
+            <h2 class="section-title">LO QUE<br>DICEN</h2>
+        </div>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">Bajé 4 minutos mi tiempo en la Ventoux con esta bici. La rigidez del pedalier y la geometría de ataque son brutales. No volveré a otra marca.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">MR</div>
+                <div>
+                    <div class="author-name">Marco Rodríguez</div>
+                    <div class="author-role">Ciclista Amateur — Cat. 2</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">Compré la TT para el Ironman de Barcelona. El equipo me asesoró durante horas en el fitting. Llegué con un PB de 18 minutos en el sector bici.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">SL</div>
+                <div>
+                    <div class="author-name">Sara Llorente</div>
+                    <div class="author-role">Triatleta — IM Finisher</div>
+                </div>
+            </div>
+        </div>
+        <div class="testimonial">
+            <div class="stars">★★★★☆</div>
+            <p class="testimonial-text">Envío rapidísimo, montaje perfecto y un servicio post-venta excelente cuando tuve que ajustar la potencia. Son auténticos apasionados del ciclismo.</p>
+            <div class="testimonial-author">
+                <div class="author-avatar">JP</div>
+                <div>
+                    <div class="author-name">Jordi Puig</div>
+                    <div class="author-role">Cicloturista — 15.000 km/año</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── NEWSLETTER ─── -->
+<div id="newsletter">
+    <div>
+        <h2 class="nl-title">ENTRENA<br>MÁS<br>FUERTE.</h2>
+        <p class="nl-sub">Consejos de entrenamiento, lanzamientos y ofertas exclusivas.</p>
+    </div>
+    <div>
+        <div class="nl-form">
+            <input type="email" placeholder="tu@email.com" class="nl-input">
+            <button class="nl-submit">Suscribirme →</button>
+        </div>
+        <p style="margin-top:12px; font-size:11px; color:rgba(0,0,0,0.4); letter-spacing:1px;">Sin spam. Cancelación en cualquier momento.</p>
+    </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+    <div class="footer-top">
+        <div>
+            <a href="#" class="footer-logo">F1<span>BIKES</span></a>
+            <p class="footer-about">Equipo de competición de alto rendimiento para ciclistas que buscan el límite. Distribuidor oficial en España de las mejores marcas del pelotón.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Tienda</h4>
+            <ul>
+                <li><a href="#">Bicicletas de carretera</a></li>
+                <li><a href="#">Contrarreloj / TT</a></li>
+                <li><a href="#">Pista / Velódromo</a></li>
+                <li><a href="#">Gravel Racing</a></li>
+                <li><a href="#">Componentes</a></li>
+                <li><a href="#">Accesorios</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Servicios</h4>
+            <ul>
+                <li><a href="#">Bike Fitting</a></li>
+                <li><a href="#">Taller & Mantenimiento</a></li>
+                <li><a href="#">Personalización</a></li>
+                <li><a href="#">Financiación</a></li>
+                <li><a href="#">Programa Trade-in</a></li>
+            </ul>
+        </div>
+        <div class="footer-col">
+            <h4>Ayuda</h4>
+            <ul>
+                <li><a href="#">Guía de tallas</a></li>
+                <li><a href="#">Envíos y devoluciones</a></li>
+                <li><a href="#">Garantía</a></li>
+                <li><a href="#">FAQ</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <p class="footer-copy">© 2026 F1BIKES — Todos los derechos reservados</p>
+        <div class="footer-legal">
+            <a href="#">Privacidad</a>
+            <a href="#">Cookies</a>
+            <a href="#">Términos</a>
+        </div>
+    </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
